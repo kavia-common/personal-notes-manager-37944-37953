@@ -1,82 +1,47 @@
-# Lightweight React Template for KAVIA
+# Notes App Frontend (Ocean Professional)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A lightweight React app for creating, viewing, editing, and deleting personal notes. It applies the Ocean Professional theme and supports a REST backend with localStorage fallback.
 
 ## Features
+- Notes list with search/filter
+- Create, edit, and delete notes (with confirmation)
+- Optimistic UI for delete
+- API auto-configuration via env variables
+- Fallback to localStorage when backend is not reachable
+- Modern Ocean Professional theme (blue primary, amber accents)
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+## Environment Variables
+API base URL detection priority:
+1. `REACT_APP_API_BASE`
+2. `REACT_APP_BACKEND_URL`
+3. Fallback: same-origin ('')
 
-## Getting Started
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-### `npm test`
-
-Launches the test runner in interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+Example `.env`:
+```
+REACT_APP_API_BASE=https://your-backend.example.com
 ```
 
-### Components
+No new environment variables are required beyond the existing ones.
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+## Development
+- `npm start` — start dev server
+- `npm test` — run tests
+- `npm run build` — production build
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+## Routes
+- `/` — Notes list
+- `/notes/new` — Create note
+- `/notes/:id` — Edit note
 
-## Learn More
+## Backend API (expected)
+- `GET /notes` — list notes
+- `GET /notes/:id` — get note
+- `POST /notes` — create note
+- `PUT /notes/:id` — update note
+- `DELETE /notes/:id` — delete note
+- Optional `GET /health` for reachability probe
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+If the API is not reachable, the app displays a banner and uses localStorage for demo mode so the preview remains interactive.
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Theming
+Styles are defined in `src/styles/theme.css` with CSS variables for easy customization, using subtle gradients, rounded corners, and smooth transitions as per the Ocean Professional style guide.
